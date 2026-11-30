@@ -12,6 +12,7 @@
 #define MAX_INVOICES 300
 #define MAX_MAINT 100
 #define MAX_EXPENSES 200
+#define MAX_FEEDBACK 100
 
 #define VEHICLE_FILE "vehicles.dat"
 #define CUSTOMER_FILE "customers.dat"
@@ -19,6 +20,15 @@
 #define INVOICE_FILE "invoices.dat"
 #define MAINT_FILE "maintenance.dat"
 #define EXPENSE_FILE "expenses.dat"
+#define FEEDBACK_FILE "feedback.dat"
+#define AUTH_FILE "admin_auth.dat"
+
+typedef struct
+{
+    char username[40];
+    char password[40];
+    int isSetup;
+} AdminAuth;
 
 typedef struct
 {
@@ -42,6 +52,7 @@ typedef struct
     char email[50];
     char licenseNo[30];
     char address[80];
+    char password[30];
     int totalRentals;
     int isVIP;
 } Customer;
@@ -103,14 +114,29 @@ typedef struct
     float amount;
 } Expense;
 
+typedef struct
+{
+    int feedbackId;
+    int customerId;
+    char customerName[50];
+    char message[150];
+    int rating;
+} Feedback;
+
 void clearInputBuffer();
 void pauseScreen();
 void printLine(int length);
+void setupAdminAccount();
+int checkAdminSetup();
+int adminLogin();
+void adminPortal();
+void customerPortal();
+void customerDashboard(Customer *currentCustomer);
+
 int loadVehicles(Vehicle list[]);
 void saveVehicles(Vehicle list[], int count);
 int findVehicleIndexById(Vehicle list[], int count, int id);
 void updateVehicleStatus(int vehicleId, int newStatus, int incrementRent);
-
 void vehicleMenu();
 void addVehicle();
 void viewAllVehicles();
@@ -129,19 +155,16 @@ void seedSampleVehicles();
 int loadCustomers(Customer list[]);
 void saveCustomers(Customer list[], int count);
 int findCustomerIndexById(Customer list[], int count, int id);
-int loadRentals(Rental list[]);
-void saveRentals(Rental list[], int count);
-int loadMaintenance(Maintenance list[]);
-void saveMaintenance(Maintenance list[], int count);
-
+int registerNewCustomerInteractive();
 void customerMenu();
-void addCustomer();
 void viewAllCustomers();
 void searchCustomer();
 void updateCustomer();
 void deleteCustomer();
 void viewVIPCustomers();
 
+int loadRentals(Rental list[]);
+void saveRentals(Rental list[], int count);
 void rentalMenu();
 void rentVehicle();
 void returnVehicle();
@@ -150,7 +173,12 @@ void viewCompletedRentals();
 void searchRental();
 void extendRental();
 void cancelRental();
+void customerRentVehicle(int custId);
+void customerReturnVehicle(int custId);
+void customerViewMyRentals(int custId);
 
+int loadMaintenance(Maintenance list[]);
+void saveMaintenance(Maintenance list[], int count);
 void maintenanceMenu();
 void scheduleMaintenance();
 void completeMaintenance();
@@ -160,7 +188,6 @@ int loadInvoices(Invoice list[]);
 void saveInvoices(Invoice list[], int count);
 int loadExpenses(Expense list[]);
 void saveExpenses(Expense list[], int count);
-
 void billingMenu();
 void generateInvoice(Rental r);
 void printReceipt(Invoice inv);
@@ -169,6 +196,7 @@ void viewAllInvoices();
 void searchInvoice();
 void recordPayment();
 void viewPendingInvoices();
+void customerViewMyInvoices(int custId);
 
 void expenseMenu();
 void addExpense();
@@ -180,5 +208,8 @@ void categoryRevenueReport();
 void topVehiclesReport();
 void lateFineReport();
 void exportFullReport();
+void submitFeedback(int custId);
+void viewAllFeedbacks();
+void customerSummaryReport();
 
 #endif
