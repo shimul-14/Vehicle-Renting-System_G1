@@ -18,9 +18,9 @@ This project was collaboratively designed, developed, and integrated by **Group 
 
 | Student ID | Name | Assigned Module & Responsibility |
 | :--- | :--- | :--- |
-| `253-35-748` | **Abdullha Sikder Shimul** | System Architecture, Core Menu (`main1.c`), Header (`system1.h`) & Git Integration |
-| `253-35-052` | **Riditha Rahman** *(Full Name)* | Rental Booking, Return & Billing Logic (`rental.c`) |
-| `253-35-543` | **Shoab Rahman Tasin** *(Full Name)* | Vehicle Management & Supporting Utilities (`vehicle1.c`, `tasinbuilding.c`) |
+| `253-35-748`   | **Abdullha Sikder Shimul** | System Architecture, Core Menu (`main1.c`), Header (`system1.h`) & Git Integration |
+| `253-35-052`   | **Riditha Rahman**  | Rental Booking, Return & Billing Logic (`rental.c`) |
+| `253-35-543`   | **Shoab Rahman Tasin**  | Vehicle Management & Supporting Utilities (`vehicle1.c`, `tasinbuilding.c`) |
 
 ---
 
